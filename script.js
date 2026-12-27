@@ -7,8 +7,7 @@ import {
   signInWithEmailAndPassword,
   GoogleAuthProvider,
   signInWithPopup,
-  updateProfile,
-  onAuthStateChanged
+  updateProfile
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 // FIREBASE CONFIGURATION
@@ -26,8 +25,8 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-// REDIRECT DESTINATION
-const REDIRECT_URL = "YOUR_CHANEL_LANDING_PAGE_URL";
+// LANDING PAGE REDIRECT
+const REDIRECT_URL = "https://sites.google.com/view/jameel-more/home";
 
 // GOOGLE PROVIDER
 const googleProvider = new GoogleAuthProvider();
@@ -41,126 +40,172 @@ const loginForm = document.getElementById("loginForm");
 const googleSignIn = document.getElementById("googleSignIn");
 const authMessage = document.getElementById("authMessage");
 
-// DISPLAY MESSAGE
+// MESSAGE
 function showMessage(message, type = "error") {
   if (!authMessage) return;
 
   authMessage.textContent = message;
+  authMessage.style.display = "block";
   authMessage.style.color =
-    type === "success" ? "#c4a46a" : "#e7a09a";
+    type === "success" ? "#c4a46a" : "#e8a09a";
 }
 
-// REDIRECT AFTER SUCCESSFUL AUTHENTICATION
+// REDIRECT
 function redirectUser() {
-  window.location.replace(REDIRECT_URL);
+  showMessage("Authentication successful! Redirecting...", "success");
+
+  setTimeout(() => {
+    window.location.replace(REDIRECT_URL);
+  }, 700);
 }
 
-// SIGN UP WITH EMAIL AND PASSWORD
-if (signupForm) {
-  signupForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
+// ERROR HANDLING
+function getErrorMessage(error) {
+  console.error("Authentication error:", error);
 
-    const name = document.getElementById("signupName").value.trim();
-    const email = document.getElementById("signupEmail").value.trim();
-    const password = document.getElementById("signupPassword").value;
+  const errors = {
+    "auth/email-already-in-use": "This email is already registered.",
+    "auth/invalid-email": "Please enter a valid email address.",
+    "auth/weak-password": "Password must contain at least 6 characters.",
+    "auth/user-not-found": "No account found with this email.",
+    "auth/wrong-password": "Incorrect password.",
+    "auth/invalid-credential": "Incorrect email or password.",
+    "auth/popup-closed-by-user": "Google sign-in was cancelled.",
+    "auth/popup-blocked": "Please allow popups for this website.",
+    "auth/unauthorized-domain": "This domain is not authorized in Firebase.",
+    "auth/network-request-failed": "Check your internet connection."
+  };
 
-    if (!name || !email || !password) {
-      showMessage("Please complete all fields.");
-      return;
-    }
-
-    try {
-      showMessage("Creating your account...", "success");
-
-      const userCredential =
-        await createUserWithEmailAndPassword(auth, email, password);
-
-      await updateProfile(userCredential.user, {
-        displayName: name
-      });
-
-      showMessage("Account created successfully!", "success");
-
-      redirectUser();
-
-    } catch (error) {
-      showMessage(getErrorMessage(error));
-    }
-  });
+  return errors[error.code] || "Something went wrong. Please try again.";
 }
 
-// LOGIN WITH EMAIL AND PASSWORD
-if (loginForm) {
-  loginForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
+// SIGN UP
+signupForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
 
-    const email = document.getElementById("loginEmail").value.trim();
-    const password = document.getElementById("loginPassword").value;
+  const name = document.getElementById("signupName")?.value.trim();
+  const email = document.getElementById("signupEmail")?.value.trim();
+  const password = document.getElementById("signupPassword")?.value;
 
-    try {
-      showMessage("Signing you in...", "success");
+  if (!name || !email || !password) {
+    showMessage("Please complete all fields.");
+    return;
+  }
 
-      await signInWithEmailAndPassword(auth, email, password);
+  const button = signupForm.querySelector('button[type="submit"]');
 
-      showMessage("Welcome back!", "success");
-
-      redirectUser();
-
-    } catch (error) {
-      showMessage(getErrorMessage(error));
+  try {
+    if (button) {
+      button.disabled = true;
+      button.textContent = "CREATING ACCOUNT...";
     }
-  });
-}
+
+    showMessage("Creating your account...", "success");
+
+    const userCredential = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    await updateProfile(userCredential.user, {
+      displayName: name
+    });
+
+    redirectUser();
+
+  } catch (error) {
+    showMessage(getErrorMessage(error));
+
+    if (button) {
+      button.disabled = false;
+      button.textContent = "CREATE ACCOUNT";
+    }
+  }
+});
+
+// LOGIN
+loginForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const email = document.getElementById("loginEmail")?.value.trim();
+  const password = document.getElementById("loginPassword")?.value;
+
+  if (!email || !password) {
+    showMessage("Enter your email and password.");
+    return;
+  }
+
+  const button = loginForm.querySelector('button[type="submit"]');
+
+  try {
+    if (button) {
+      button.disabled = true;
+      button.textContent = "SIGNING IN...";
+    }
+
+    showMessage("Signing in...", "success");
+
+    await signInWithEmailAndPassword(auth, email, password);
+
+    redirectUser();
+
+  } catch (error) {
+    showMessage(getErrorMessage(error));
+
+    if (button) {
+      button.disabled = false;
+      button.textContent = "SIGN IN";
+    }
+  }
+});
 
 // GOOGLE SIGN-IN
-if (googleSignIn) {
-  googleSignIn.addEventListener("click", async () => {
-    try {
-      showMessage("Connecting to Google...", "success");
+googleSignIn?.addEventListener("click", async () => {
+  try {
+    googleSignIn.disabled = true;
+    googleSignIn.textContent = "CONNECTING TO GOOGLE...";
 
-      await signInWithPopup(auth, googleProvider);
+    showMessage("Connecting to Google...", "success");
 
-      showMessage("Google sign-in successful!", "success");
+    await signInWithPopup(auth, googleProvider);
 
-      redirectUser();
+    redirectUser();
 
-    } catch (error) {
-      showMessage(getErrorMessage(error));
-    }
-  });
-}
+  } catch (error) {
+    showMessage(getErrorMessage(error));
 
-// FIREBASE ERROR MESSAGES
-function getErrorMessage(error) {
-  switch (error.code) {
-    case "auth/email-already-in-use":
-      return "This email is already registered.";
-
-    case "auth/invalid-email":
-      return "Please enter a valid email address.";
-
-    case "auth/weak-password":
-      return "Your password must be at least 6 characters.";
-
-    case "auth/user-not-found":
-    case "auth/wrong-password":
-    case "auth/invalid-credential":
-      return "Incorrect email or password.";
-
-    case "auth/popup-closed-by-user":
-      return "Google sign-in was cancelled.";
-
-    case "auth/popup-blocked":
-      return "Your browser blocked the Google sign-in popup.";
-
-    case "auth/unauthorized-domain":
-      return "This website domain is not authorized in Firebase.";
-
-    case "auth/network-request-failed":
-      return "Network error. Please check your connection.";
-
-    default:
-      console.error("Firebase error:", error);
-      return error.message || "Something went wrong. Please try again.";
+    googleSignIn.disabled = false;
+    googleSignIn.textContent = "CONTINUE WITH GOOGLE";
   }
+});
+
+// SIGN UP / LOGIN TABS
+const signupTab = document.getElementById("signupTab");
+const loginTab = document.getElementById("loginTab");
+
+function showSignup() {
+  if (signupForm) signupForm.style.display = "block";
+  if (loginForm) loginForm.style.display = "none";
+
+  signupTab?.classList.add("active");
+  loginTab?.classList.remove("active");
+
+  if (authMessage) authMessage.textContent = "";
 }
+
+function showLogin() {
+  if (signupForm) signupForm.style.display = "none";
+  if (loginForm) loginForm.style.display = "block";
+
+  loginTab?.classList.add("active");
+  signupTab?.classList.remove("active");
+
+  if (authMessage) authMessage.textContent = "";
+}
+
+signupTab?.addEventListener("click", showSignup);
+loginTab?.addEventListener("click", showLogin);
+
+// DEFAULT TAB
+showSignup();

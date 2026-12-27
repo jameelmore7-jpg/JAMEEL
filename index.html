@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080807">
 
-<title>CHANEL | Your Account</title>
+<title>JAMEEL | CHANEL Account</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -33,21 +33,97 @@ body {
   color: var(--cream);
   font-family: 'DM Sans', sans-serif;
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   padding: 30px 18px;
   overflow-x: hidden;
 }
 
+/* JAMEEL INTRO */
+
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #080807;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+.intro-screen.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.intro-line {
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  animation: lineReveal 1s ease forwards;
+}
+
+.intro-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(55px, 10vw, 105px);
+  font-weight: 400;
+  letter-spacing: 17px;
+  color: var(--cream);
+  opacity: 0;
+  transform: translateY(30px);
+  animation: nameReveal 1.3s ease .5s forwards;
+}
+
+.intro-name span {
+  color: var(--gold);
+}
+
+.intro-subtitle {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 7px;
+  margin-top: 18px;
+  opacity: 0;
+  animation: fadeIn 1s ease 1.5s forwards;
+}
+
+.intro-year {
+  position: absolute;
+  bottom: 45px;
+  font-size: 8px;
+  color: #655d50;
+  letter-spacing: 4px;
+  opacity: 0;
+  animation: fadeIn 1s ease 2s forwards;
+}
+
+@keyframes lineReveal {
+  to { width: 180px; }
+}
+
+@keyframes nameReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* BACKGROUND */
+
 .background {
   position: fixed;
   inset: 0;
+  z-index: -2;
   background:
-    linear-gradient(90deg, rgba(0,0,0,.92), rgba(0,0,0,.72)),
+    linear-gradient(rgba(0,0,0,.88), rgba(0,0,0,.82)),
     url('https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1800&q=85')
     center/cover;
-  z-index: -2;
-  animation: backgroundReveal 2s ease;
 }
 
 .background::after {
@@ -57,53 +133,47 @@ body {
   background: radial-gradient(circle, transparent, #080807 100%);
 }
 
-@keyframes backgroundReveal {
-  from { transform: scale(1.08); opacity: .4; }
-  to { transform: scale(1); opacity: 1; }
-}
+/* LOGO */
 
 .top-logo {
   position: absolute;
-  top: 35px;
+  top: 30px;
   left: 50%;
   transform: translateX(-50%);
   font-family: 'Cormorant Garamond', serif;
-  font-size: 35px;
+  font-size: 34px;
   letter-spacing: 12px;
-  font-weight: 600;
+  color: var(--cream);
 }
 
 .top-logo span {
   color: var(--gold);
 }
 
+/* ACCOUNT CARD */
+
 .account-container {
   width: 100%;
   max-width: 450px;
   padding: 48px 42px;
-  background: rgba(15,14,12,.94);
+  background: rgba(15,14,12,.95);
   border: 1px solid rgba(196,164,106,.35);
   box-shadow: 0 25px 90px rgba(0,0,0,.5);
   text-align: center;
-  animation: cardReveal 1s ease both;
-  position: relative;
   margin-top: 55px;
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity 1s ease, transform 1s ease;
 }
 
-@keyframes cardReveal {
-  from {
-    opacity: 0;
-    transform: translateY(35px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.account-container.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .eyebrow {
-  font-size: 9px;
   color: var(--gold);
+  font-size: 9px;
   letter-spacing: 4px;
   margin-bottom: 17px;
 }
@@ -121,6 +191,8 @@ h1 {
   line-height: 1.9;
   margin: 17px 0 30px;
 }
+
+/* TABS */
 
 .tabs {
   display: grid;
@@ -145,6 +217,8 @@ h1 {
   color: var(--gold);
   border-bottom-color: var(--gold);
 }
+
+/* FORMS */
 
 .form {
   display: none;
@@ -209,6 +283,8 @@ h1 {
   cursor: pointer;
 }
 
+/* BUTTONS */
+
 .main-button {
   width: 100%;
   padding: 16px;
@@ -225,7 +301,6 @@ h1 {
 
 .main-button:hover {
   background: var(--cream);
-  border-color: var(--cream);
   transform: translateY(-2px);
 }
 
@@ -233,25 +308,6 @@ h1 {
 .google-button:disabled {
   opacity: .6;
   cursor: not-allowed;
-  transform: none;
-}
-
-.divider {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  color: #777;
-  font-size: 9px;
-  letter-spacing: 2px;
-  margin: 25px 0;
-}
-
-.divider::before,
-.divider::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: #39352e;
 }
 
 .google-button {
@@ -281,6 +337,8 @@ h1 {
   font-weight: 600;
 }
 
+/* MESSAGES */
+
 .message {
   display: none;
   padding: 12px;
@@ -305,16 +363,29 @@ h1 {
   border-color: rgba(196,164,106,.3);
 }
 
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #777;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin: 25px 0;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #39352e;
+}
+
 .bottom-text {
   color: #777;
   font-size: 9px;
   line-height: 2;
   margin-top: 30px;
-}
-
-.bottom-text a {
-  color: var(--gold);
-  text-decoration: none;
 }
 
 .back-link {
@@ -323,12 +394,14 @@ h1 {
   color: var(--muted);
   font-size: 9px;
   letter-spacing: 2px;
-  transition: .3s;
+  text-decoration: none;
 }
 
 .back-link:hover {
   color: var(--gold);
 }
+
+/* RESPONSIVE */
 
 @media(max-width: 480px) {
   .account-container {
@@ -342,12 +415,16 @@ h1 {
   h1 {
     font-size: 42px;
   }
+
+  .intro-name {
+    letter-spacing: 10px;
+  }
 }
 
 @media(prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
   }
 }
 </style>
@@ -355,11 +432,35 @@ h1 {
 
 <body>
 
+<!-- JAMEEL INTRO SCREEN -->
+
+<div class="intro-screen" id="introScreen">
+
+  <div class="intro-line"></div>
+
+  <h1 class="intro-name">
+    JAMEEL<span>.</span>
+  </h1>
+
+  <p class="intro-subtitle">
+    PRESENTS THE ART OF FRAGRANCE
+  </p>
+
+  <p class="intro-year">
+    A WORLD OF TIMELESS ELEGANCE
+  </p>
+
+</div>
+
 <div class="background"></div>
 
-<a href="#" class="top-logo">CHANEL<span>.</span></a>
+<a href="#" class="top-logo">
+  CHANEL<span>.</span>
+</a>
 
-<main class="account-container">
+<!-- ACCOUNT PAGE -->
+
+<main class="account-container" id="accountContainer">
 
   <div class="eyebrow">THE HOUSE OF CHANEL</div>
 
@@ -370,6 +471,7 @@ h1 {
   </p>
 
   <div class="tabs">
+
     <button class="tab active" id="signupTab" type="button">
       SIGN UP
     </button>
@@ -377,41 +479,36 @@ h1 {
     <button class="tab" id="loginTab" type="button">
       LOGIN
     </button>
+
   </div>
 
-  <!-- SIGNUP FORM -->
+  <!-- SIGN UP -->
+
   <form class="form active" id="signupForm">
 
     <div class="field">
       <label for="signupName">FULL NAME</label>
-      <input
-        type="text"
-        id="signupName"
+      <input type="text" id="signupName"
         placeholder="Enter your full name"
-        autocomplete="name"
-        required>
+        autocomplete="name" required>
     </div>
 
     <div class="field">
       <label for="signupEmail">EMAIL ADDRESS</label>
-      <input
-        type="email"
-        id="signupEmail"
+      <input type="email" id="signupEmail"
         placeholder="Enter your email"
-        autocomplete="email"
-        required>
+        autocomplete="email" required>
     </div>
 
     <div class="field">
       <label for="signupPassword">PASSWORD</label>
+
       <div class="input-wrap">
-        <input
-          type="password"
-          id="signupPassword"
+        <input type="password" id="signupPassword"
           placeholder="Create a password"
           autocomplete="new-password"
-          minlength="6"
-          required>
+          minlength="6" required>
+
         <button type="button" class="toggle-password"
           data-target="signupPassword">SHOW</button>
       </div>
@@ -423,28 +520,25 @@ h1 {
 
   </form>
 
-  <!-- LOGIN FORM -->
+  <!-- LOGIN -->
+
   <form class="form" id="loginForm">
 
     <div class="field">
       <label for="loginEmail">EMAIL ADDRESS</label>
-      <input
-        type="email"
-        id="loginEmail"
+      <input type="email" id="loginEmail"
         placeholder="Enter your email"
-        autocomplete="email"
-        required>
+        autocomplete="email" required>
     </div>
 
     <div class="field">
       <label for="loginPassword">PASSWORD</label>
+
       <div class="input-wrap">
-        <input
-          type="password"
-          id="loginPassword"
+        <input type="password" id="loginPassword"
           placeholder="Enter your password"
-          autocomplete="current-password"
-          required>
+          autocomplete="current-password" required>
+
         <button type="button" class="toggle-password"
           data-target="loginPassword">SHOW</button>
       </div>
@@ -456,8 +550,8 @@ h1 {
 
   </form>
 
-  <div class="message" id="message" role="status"
-    aria-live="polite"></div>
+  <div class="message" id="message"
+    role="status" aria-live="polite"></div>
 
   <div class="divider">OR CONTINUE WITH</div>
 
@@ -475,6 +569,30 @@ h1 {
   </a>
 
 </main>
+
+<!-- JAMEEL INTRO ANIMATION -->
+
+<script>
+window.addEventListener("load", () => {
+
+  const intro = document.getElementById("introScreen");
+  const account = document.getElementById("accountContainer");
+
+  setTimeout(() => {
+    intro.classList.add("hide");
+
+    account.classList.add("visible");
+
+  }, 3200);
+
+  setTimeout(() => {
+    intro.style.display = "none";
+  }, 4300);
+
+});
+</script>
+
+<!-- FIREBASE AUTHENTICATION -->
 
 <script type="module" src="script.js"></script>
 

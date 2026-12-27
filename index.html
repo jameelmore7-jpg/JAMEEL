@@ -2,422 +2,481 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#08090b">
-  <title>CHANEL | Create Your Account</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080807">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<title>CHANEL | Your Account</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-    :root {
-      --gold: #c6a76b;
-      --cream: #eee7da;
-      --muted: #99948a;
-      --black: #08090b;
-      --panel: #111214;
-      --border: rgba(198, 167, 107, 0.25);
-    }
+<style>
+:root {
+  --black: #080807;
+  --dark: #11100e;
+  --gold: #c4a46a;
+  --cream: #f4eee4;
+  --muted: #aaa39a;
+}
 
-    body {
-      min-height: 100vh;
-      background: var(--black);
-      color: var(--cream);
-      font-family: "DM Sans", sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 28px 18px;
-      overflow-x: hidden;
-    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(circle at 15% 20%, rgba(198,167,107,.10), transparent 35%),
-        radial-gradient(circle at 85% 80%, rgba(198,167,107,.07), transparent 35%);
-      animation: atmosphere 9s ease-in-out infinite alternate;
-      pointer-events: none;
-    }
+body {
+  min-height: 100vh;
+  background: var(--black);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 18px;
+  overflow-x: hidden;
+}
 
-    @keyframes atmosphere {
-      from { transform: scale(1); opacity: .65; }
-      to { transform: scale(1.12); opacity: 1; }
-    }
+.background {
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.92), rgba(0,0,0,.72)),
+    url('https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1800&q=85')
+    center/cover;
+  z-index: -2;
+  animation: backgroundReveal 2s ease;
+}
 
-    .page {
-      position: relative;
-      width: 100%;
-      max-width: 430px;
-      animation: fadeUp 1s ease both;
-    }
+.background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, transparent, #080807 100%);
+}
 
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(24px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+@keyframes backgroundReveal {
+  from { transform: scale(1.08); opacity: .4; }
+  to { transform: scale(1); opacity: 1; }
+}
 
-    .brand {
-      text-align: center;
-      margin-bottom: 30px;
-      animation: fadeIn 1.2s ease both;
-    }
+.top-logo {
+  position: absolute;
+  top: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 35px;
+  letter-spacing: 12px;
+  font-weight: 600;
+}
 
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
+.top-logo span {
+  color: var(--gold);
+}
 
-    .brand h1 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 46px;
-      font-weight: 500;
-      letter-spacing: 12px;
-      padding-left: 12px;
-      color: var(--cream);
-    }
+.account-container {
+  width: 100%;
+  max-width: 450px;
+  padding: 48px 42px;
+  background: rgba(15,14,12,.94);
+  border: 1px solid rgba(196,164,106,.35);
+  box-shadow: 0 25px 90px rgba(0,0,0,.5);
+  text-align: center;
+  animation: cardReveal 1s ease both;
+  position: relative;
+  margin-top: 55px;
+}
 
-    .brand p {
-      margin-top: 9px;
-      color: var(--gold);
-      font-size: 9px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-    }
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-    .card {
-      background: linear-gradient(145deg, #151617, #0d0e10);
-      border: 1px solid var(--border);
-      padding: 38px 34px;
-      box-shadow: 0 25px 80px rgba(0,0,0,.5);
-      position: relative;
-      overflow: hidden;
-    }
+.eyebrow {
+  font-size: 9px;
+  color: var(--gold);
+  letter-spacing: 4px;
+  margin-bottom: 17px;
+}
 
-    .card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 12%;
-      width: 76%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    }
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 1;
+}
 
-    .heading {
-      text-align: center;
-      margin-bottom: 28px;
-    }
+.subtitle {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.9;
+  margin: 17px 0 30px;
+}
 
-    .heading h2 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 32px;
-      font-weight: 500;
-      letter-spacing: 1px;
-    }
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid rgba(196,164,106,.2);
+  margin-bottom: 28px;
+}
 
-    .heading p {
-      margin-top: 8px;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.6;
-    }
+.tab {
+  border: none;
+  background: none;
+  color: #777;
+  padding: 15px;
+  cursor: pointer;
+  font-size: 10px;
+  letter-spacing: 2px;
+  border-bottom: 2px solid transparent;
+  transition: .3s;
+}
 
-    .tabs {
-      display: flex;
-      border-bottom: 1px solid rgba(255,255,255,.12);
-      margin-bottom: 25px;
-    }
+.tab.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
 
-    .tab {
-      flex: 1;
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      padding: 13px 5px;
-      cursor: pointer;
-      font: inherit;
-      font-size: 11px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      transition: color .3s ease;
-      position: relative;
-    }
+.form {
+  display: none;
+  text-align: left;
+  animation: formReveal .4s ease;
+}
 
-    .tab.active {
-      color: var(--gold);
-    }
+.form.active {
+  display: block;
+}
 
-    .tab.active::after {
-      content: "";
-      position: absolute;
-      bottom: -1px;
-      left: 20%;
-      width: 60%;
-      height: 1px;
-      background: var(--gold);
-      animation: lineIn .35s ease;
-    }
+@keyframes formReveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
-    @keyframes lineIn {
-      from { transform: scaleX(0); }
-      to { transform: scaleX(1); }
-    }
+.field {
+  margin-bottom: 19px;
+}
 
-    .form {
-      display: none;
-      animation: formFade .4s ease both;
-    }
+.field label {
+  display: block;
+  color: #c9c0b3;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
 
-    .form.active {
-      display: block;
-    }
+.input-wrap {
+  position: relative;
+}
 
-    @keyframes formFade {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+.field input {
+  width: 100%;
+  padding: 15px 42px 15px 14px;
+  background: #1a1916;
+  border: 1px solid #39352e;
+  outline: none;
+  color: var(--cream);
+  font-family: inherit;
+  font-size: 12px;
+  transition: .3s;
+}
 
-    .field {
-      margin-bottom: 17px;
-    }
+.field input:focus {
+  border-color: var(--gold);
+}
 
-    .field label {
-      display: block;
-      color: #b9b1a4;
-      font-size: 10px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 9px;
-    }
+.field input::placeholder {
+  color: #716b61;
+}
 
-    .field input {
-      width: 100%;
-      background: #090a0b;
-      border: 1px solid rgba(255,255,255,.13);
-      padding: 14px 15px;
-      color: var(--cream);
-      outline: none;
-      font-family: inherit;
-      font-size: 13px;
-      transition: border .3s, box-shadow .3s, background .3s;
-    }
+.toggle-password {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 10px;
+  cursor: pointer;
+}
 
-    .field input:focus {
-      border-color: var(--gold);
-      background: #101112;
-      box-shadow: 0 0 18px rgba(198,167,107,.09);
-    }
+.main-button {
+  width: 100%;
+  padding: 16px;
+  background: var(--gold);
+  border: 1px solid var(--gold);
+  color: var(--black);
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .3s;
+  margin-top: 7px;
+}
 
-    .field input::placeholder {
-      color: #66635d;
-    }
+.main-button:hover {
+  background: var(--cream);
+  border-color: var(--cream);
+  transform: translateY(-2px);
+}
 
-    .main-btn {
-      width: 100%;
-      border: 1px solid var(--gold);
-      background: var(--gold);
-      color: #111;
-      padding: 15px;
-      margin-top: 7px;
-      font-family: inherit;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background .3s, color .3s, transform .3s, box-shadow .3s;
-    }
+.main-button:disabled,
+.google-button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  transform: none;
+}
 
-    .main-btn:hover {
-      background: transparent;
-      color: var(--gold);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(198,167,107,.12);
-    }
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #777;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin: 25px 0;
+}
 
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin: 23px 0;
-      color: #77736b;
-      font-size: 9px;
-      letter-spacing: 2px;
-    }
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #39352e;
+}
 
-    .divider::before,
-    .divider::after {
-      content: "";
-      height: 1px;
-      flex: 1;
-      background: rgba(255,255,255,.12);
-    }
+.google-button {
+  width: 100%;
+  padding: 14px;
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid #49443b;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
 
-    .google-btn {
-      width: 100%;
-      padding: 13px;
-      background: transparent;
-      border: 1px solid rgba(255,255,255,.2);
-      color: var(--cream);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      font-family: inherit;
-      font-size: 11px;
-      letter-spacing: 1px;
-      cursor: pointer;
-      transition: border .3s, background .3s, transform .3s;
-    }
+.google-button:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
 
-    .google-btn:hover {
-      border-color: var(--gold);
-      background: rgba(198,167,107,.06);
-      transform: translateY(-2px);
-    }
+.google-icon {
+  font-size: 16px;
+  font-weight: 600;
+}
 
-    .google-btn img {
-      width: 17px;
-      height: 17px;
-    }
+.message {
+  display: none;
+  padding: 12px;
+  margin: 18px 0;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: left;
+  border: 1px solid transparent;
+}
 
-    .message {
-      min-height: 18px;
-      text-align: center;
-      margin-top: 17px;
-      font-size: 11px;
-      color: var(--gold);
-      line-height: 1.5;
-    }
+.message.error {
+  display: block;
+  color: #ffaaa0;
+  background: rgba(150,40,30,.12);
+  border-color: rgba(255,100,80,.25);
+}
 
-    .footer {
-      text-align: center;
-      margin-top: 25px;
-      color: #77736b;
-      font-size: 9px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
+.message.success {
+  display: block;
+  color: #d5c18d;
+  background: rgba(196,164,106,.1);
+  border-color: rgba(196,164,106,.3);
+}
 
-    @media (max-width: 480px) {
-      .card { padding: 32px 23px; }
-      .brand h1 { font-size: 39px; }
-    }
+.bottom-text {
+  color: #777;
+  font-size: 9px;
+  line-height: 2;
+  margin-top: 30px;
+}
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
-    }
-  </style>
+.bottom-text a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 23px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.back-link:hover {
+  color: var(--gold);
+}
+
+@media(max-width: 480px) {
+  .account-container {
+    padding: 38px 24px;
+  }
+
+  .top-logo {
+    font-size: 29px;
+  }
+
+  h1 {
+    font-size: 42px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
 </head>
 
 <body>
-  <main class="page">
-    <header class="brand">
-      <h1>CHANEL</h1>
-      <p>Fragrance · Elegance · Identity</p>
-    </header>
 
-    <section class="card">
-      <div class="heading">
-        <h2>Your Private Account</h2>
-        <p>Discover a world of timeless fragrance and refined elegance.</p>
+<div class="background"></div>
+
+<a href="#" class="top-logo">CHANEL<span>.</span></a>
+
+<main class="account-container">
+
+  <div class="eyebrow">THE HOUSE OF CHANEL</div>
+
+  <h1 id="formTitle">Create Account.</h1>
+
+  <p class="subtitle" id="formSubtitle">
+    Become part of a world defined by timeless elegance.
+  </p>
+
+  <div class="tabs">
+    <button class="tab active" id="signupTab" type="button">
+      SIGN UP
+    </button>
+
+    <button class="tab" id="loginTab" type="button">
+      LOGIN
+    </button>
+  </div>
+
+  <!-- SIGNUP FORM -->
+  <form class="form active" id="signupForm">
+
+    <div class="field">
+      <label for="signupName">FULL NAME</label>
+      <input
+        type="text"
+        id="signupName"
+        placeholder="Enter your full name"
+        autocomplete="name"
+        required>
+    </div>
+
+    <div class="field">
+      <label for="signupEmail">EMAIL ADDRESS</label>
+      <input
+        type="email"
+        id="signupEmail"
+        placeholder="Enter your email"
+        autocomplete="email"
+        required>
+    </div>
+
+    <div class="field">
+      <label for="signupPassword">PASSWORD</label>
+      <div class="input-wrap">
+        <input
+          type="password"
+          id="signupPassword"
+          placeholder="Create a password"
+          autocomplete="new-password"
+          minlength="6"
+          required>
+        <button type="button" class="toggle-password"
+          data-target="signupPassword">SHOW</button>
       </div>
+    </div>
 
-      <div class="tabs">
-        <button class="tab active" id="signupTab" type="button">Create Account</button>
-        <button class="tab" id="loginTab" type="button">Sign In</button>
+    <button class="main-button" id="signupButton" type="submit">
+      CREATE ACCOUNT
+    </button>
+
+  </form>
+
+  <!-- LOGIN FORM -->
+  <form class="form" id="loginForm">
+
+    <div class="field">
+      <label for="loginEmail">EMAIL ADDRESS</label>
+      <input
+        type="email"
+        id="loginEmail"
+        placeholder="Enter your email"
+        autocomplete="email"
+        required>
+    </div>
+
+    <div class="field">
+      <label for="loginPassword">PASSWORD</label>
+      <div class="input-wrap">
+        <input
+          type="password"
+          id="loginPassword"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required>
+        <button type="button" class="toggle-password"
+          data-target="loginPassword">SHOW</button>
       </div>
+    </div>
 
-      <form class="form active" id="signupForm">
-        <div class="field">
-          <label for="signupName">Full Name</label>
-          <input id="signupName" type="text" placeholder="Your full name" autocomplete="name" required>
-        </div>
+    <button class="main-button" id="loginButton" type="submit">
+      LOGIN TO YOUR ACCOUNT
+    </button>
 
-        <div class="field">
-          <label for="signupEmail">Email Address</label>
-          <input id="signupEmail" type="email" placeholder="Your email address" autocomplete="email" required>
-        </div>
+  </form>
 
-        <div class="field">
-          <label for="signupPassword">Password</label>
-          <input id="signupPassword" type="password" placeholder="Create a password" autocomplete="new-password" minlength="6" required>
-        </div>
+  <div class="message" id="message" role="status"
+    aria-live="polite"></div>
 
-        <button class="main-btn" type="submit">Create Account</button>
-      </form>
+  <div class="divider">OR CONTINUE WITH</div>
 
-      <form class="form" id="loginForm">
-        <div class="field">
-          <label for="loginEmail">Email Address</label>
-          <input id="loginEmail" type="email" placeholder="Your email address" autocomplete="email" required>
-        </div>
+  <button class="google-button" id="googleButton" type="button">
+    <span class="google-icon">G</span>
+    CONTINUE WITH GOOGLE
+  </button>
 
-        <div class="field">
-          <label for="loginPassword">Password</label>
-          <input id="loginPassword" type="password" placeholder="Your password" autocomplete="current-password" required>
-        </div>
+  <p class="bottom-text">
+    By continuing, you agree to our account terms and privacy policy.
+  </p>
 
-        <button class="main-btn" type="submit">Sign In</button>
-      </form>
+  <a href="#" class="back-link" id="backLink">
+    BACK TO CHANEL
+  </a>
 
-      <div class="divider">OR CONTINUE WITH</div>
+</main>
 
-      <button class="google-btn" id="googleSignIn" type="button">
-        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="">
-        Continue with Google
-      </button>
+<script type="module" src="script.js"></script>
 
-      <p class="message" id="authMessage" aria-live="polite"></p>
-    </section>
-
-    <footer class="footer">
-      CHANEL · The Art of Fragrance
-    </footer>
-  </main>
-
-  <script>
-    const signupTab = document.getElementById("signupTab");
-    const loginTab = document.getElementById("loginTab");
-    const signupForm = document.getElementById("signupForm");
-    const loginForm = document.getElementById("loginForm");
-
-    function showForm(type) {
-      const isSignup = type === "signup";
-
-      signupTab.classList.toggle("active", isSignup);
-      loginTab.classList.toggle("active", !isSignup);
-
-      signupForm.classList.toggle("active", isSignup);
-      loginForm.classList.toggle("active", !isSignup);
-
-      document.getElementById("authMessage").textContent = "";
-    }
-
-    signupTab.addEventListener("click", () => showForm("signup"));
-    loginTab.addEventListener("click", () => showForm("login"));
-  </script>
-
-  <script type="module" src="./script.js"></script>
 </body>
 </html>
